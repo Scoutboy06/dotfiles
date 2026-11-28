@@ -45,4 +45,10 @@ for _, window in ipairs(hl.get_windows()) do
 end
 
 -- Toggle config flags dynamically.
+{{- if and .isDesktop .isOmarchy }}
+local desktop_modes = require("hypr.desktop-modes")
+desktop_modes.load_toggles()
+desktop_modes.setup()
+{{- else }}
 require("default.hypr.toggles")
+{{- end }}

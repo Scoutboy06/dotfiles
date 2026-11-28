@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "elias.desktop-modes",
+  "name": "Desktop Modes",
+  "version": "1.0.0",
+  "description": "Switch Hyprland workspace and window layout modes on this desktop.",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "Panel.qml" },
+  "barWidget": {
+    "displayName": "Desktop Modes",
+    "category": "Compositor",
+    "allowMultiple": false,
+    "defaultSection": "left"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Desktop Modes",
+  "summary": "%1 · %2",
+  "workspaces": "Workspaces",
+  "layouts": "Primary / secondary layout",
+  "restore": "Restore original setup",
+  "error": "Could not switch modes. Check that both monitors are connected.",
+  "working": "Applying…",
+  "series": "Series / Assistant",
+  "split": "Odd / even",
+  "independent": "Independent 1–5",
+  "linked": "Linked 1–5",
+  "global": "Global 1–10",
+  "original": "Original layouts",
+  "tile-tile": "Tiling / Tiling",
+  "tile-scroll": "Tiling / Scrolling",
+  "scroll-tile": "Scrolling / Tiling",
+  "scroll-scroll": "Scrolling / Scrolling",
+  "tile-float": "Tiling / Floating"
+}

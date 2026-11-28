@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+import json
+import sys
+
+default = {{ include ".chezmoitemplates/omarchy-shell.json" | quote }}
+{{ if and .isDesktop .isOmarchy -}}
+# Omarchy edits the live bar config when widgets are moved or customized.
+# Add our widget without resetting those choices.
+current = sys.stdin.read()
+config = json.loads(current or default)
+layout = config.setdefault("bar", {}).setdefault("layout", {})
+widget = "elias.desktop-modes"
+if not any(item.get("id") == widget for section in layout.values() if isinstance(section, list) for item in section):
+    left = layout.setdefault("left", [])
+    index = next((i + 1 for i, item in enumerate(left) if item.get("id") == "elias.workspaces"), len(left))
+    left.insert(index, {"id": widget})
+    current = json.dumps(config, ensure_ascii=False, indent=2) + "\n"
+sys.stdout.write(current)
+{{ else -}}
+sys.stdout.write(default)
+{{ end -}}

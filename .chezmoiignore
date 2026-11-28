@@ -16,6 +16,12 @@ windows/
 .config/systemd/user/timers.target.wants/
 
 # Machine-specific ignores
+{{ if not (and .isDesktop .isOmarchy) }}
+.config/hypr/desktop-modes.lua
+.config/hypr/desktop-modes.sh
+.config/omarchy/plugins/elias.desktop-modes/
+{{ end }}
+
 {{ if not .isOmarchy }}
 .config/nvim/lua/plugins/theme.lua
 {{ end }}
