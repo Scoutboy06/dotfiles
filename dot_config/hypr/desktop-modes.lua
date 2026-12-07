@@ -35,7 +35,7 @@ local function both_connected()
 end
 
 local function monitor_for(id)
-  if mode == "global" or id < 1 or id > 10 then return nil end
+  if mode == "global" or not id or id < 1 or id > 10 then return nil end
   return (mode == "series" or id % 2 == 1) and primary or secondary
 end
 
@@ -82,7 +82,8 @@ local function arrange_layouts()
         local desired = layout_on(workspace.monitor)
         if desired == "floating" then desired = "dwindle" end
         if desired and workspace.tiled_layout ~= desired then
-          local selector = workspace.id > 0 and tostring(workspace.id) or "name:" .. workspace.name
+          local id = workspace.id
+          local selector = id and id > 0 and tostring(id) or "name:" .. workspace.name
           hl.workspace_rule({ workspace = selector, layout = desired })
         end
       end
@@ -127,8 +128,8 @@ function M.reconcile()
     local focused = hl.get_active_monitor()
     local main = hl.get_monitor(primary).active_workspace
     local side = hl.get_monitor(secondary).active_workspace
-    local main_id = main and main.id or 0
-    local side_id = side and side.id or 0
+    local main_id = main and main.id
+    local side_id = side and side.id
     local keep_main = monitor_for(main_id) == primary and main_id or 1
     local keep_side = monitor_for(side_id) == secondary and side_id
       or (monitor_for(previous_secondary or 0) == secondary and previous_secondary or 2)
@@ -144,7 +145,7 @@ function M.reconcile()
     end
     if mode == "linked" then
       local id = focused and focused.name == secondary and monitor_for(side_id) == secondary and side_id
-        or (main_id >= 1 and main_id <= 10 and main_id or keep_main)
+        or (main_id and main_id >= 1 and main_id <= 10 and main_id or keep_main)
       local slot = math.ceil(id / 2)
       keep_main, keep_side = slot * 2 - 1, slot * 2
     end
