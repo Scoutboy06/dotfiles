@@ -28,8 +28,6 @@ BarWidget {
       }
     }
   }
-  Component.onCompleted: desktopModeQuery.running = true
-
   function workspaceId(slot) {
     return pairedDisplays ? slot * 2 - (monitor && monitor.name === "HDMI-A-1" ? 0 : 1) : slot
   }
@@ -146,13 +144,24 @@ BarWidget {
   implicitWidth: grid.implicitWidth + trailingGap
   implicitHeight: grid.implicitHeight
 
+  Component.onCompleted: {
+{{- if and .isDesktop .isOmarchy }}
+    desktopModeQuery.running = true
+{{- end }}
+    Hyprland.refreshMonitors()
+    Hyprland.refreshWorkspaces()
+  }
+
   Connections {
     target: Hyprland
     function onRawEvent(event) {
+      var name = event.name
 {{- if and .isDesktop .isOmarchy }}
-      if (event.name === "configreloaded") desktopModeQuery.running = true
+      if (name === "configreloaded") desktopModeQuery.running = true
 {{- end }}
-      if (event.name !== "activespecial") return
+      // Workspace events don't identify the monitor that switched.
+      var switched = name === "workspacev2" && root.monitor && root.monitor.focused
+      if (!switched && name !== "moveworkspacev2" && name !== "changeworkspaceid" && name !== "activespecial") return
       Hyprland.refreshMonitors()
       Hyprland.refreshWorkspaces()
     }
