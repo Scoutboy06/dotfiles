@@ -48,7 +48,7 @@ local function show(monitor_name, selector)
     workspace = hl.get_workspace(selector)
   end
   if workspace then
-    if monitor.active_workspace ~= workspace then monitor:set_workspace({ workspace = selector }) end
+    if monitor.active_workspace ~= workspace then monitor:set_workspace(workspace) end
   else
     if not monitor.focused then hl.dispatch(hl.dsp.focus({ monitor = monitor_name })) end
     hl.dispatch(hl.dsp.focus({ workspace = selector }))
