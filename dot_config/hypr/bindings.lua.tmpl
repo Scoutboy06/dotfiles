@@ -4,6 +4,9 @@
 hl.unbind("SUPER + SHIFT + RETURN")
 o.bind("SUPER + SHIFT + RETURN", "Tmux", "omarchy launch terminal tmux")
 
+-- Replace Omarchy's Docker shortcut with the default Discord client.
+o.rebind("SUPER + SHIFT + D", "Discord", "launch-discord")
+
 -- Additional application binding not provided by Omarchy's defaults.
 o.bind("CTRL + SHIFT + ESCAPE", "Activity", "omarchy launch tui btop")
 o.bind("SUPER + PERIOD", "Emojis", "omarchy-shell shell toggle omarchy.emojis")

@@ -27,6 +27,7 @@ mimeapps:
     video/x-ogm+ogg: mpv.desktop
     video/x-theora+ogg: mpv.desktop
     application/ogg: mpv.desktop
+    # Also used by the Discord shortcut. Set to the installed client's desktop ID.
     x-scheme-handler/discord: vesktop.desktop
     x-scheme-handler/mailto: HEY.desktop
     x-scheme-handler/webcal: brave-browser.desktop

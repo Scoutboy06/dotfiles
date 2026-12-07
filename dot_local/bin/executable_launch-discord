@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+
+client=$(xdg-mime query default x-scheme-handler/discord)
+if [[ -z "$client" ]]; then
+  notify-send "Discord" "No default Discord client is configured."
+  exit 1
+fi
+
+# Focusing an existing Vesktop window also reveals its special workspace.
+if [[ "$client" == vesktop.desktop ]]; then
+  exec omarchy-launch-or-focus '^vesktop$' -- uwsm-app -- "$client"
+fi
+
+exec uwsm-app -- "$client"
