@@ -24,6 +24,7 @@ windows/
 
 {{ if not .isOmarchy }}
 .config/nvim/lua/plugins/theme.lua
+.config/fcitx5/conf/keyboard.conf
 {{ end }}
 
 {{ if not .isLaptop }}
