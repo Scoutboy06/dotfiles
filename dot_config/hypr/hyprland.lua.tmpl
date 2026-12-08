@@ -52,3 +52,8 @@ desktop_modes.setup()
 {{- else }}
 require("default.hypr.toggles")
 {{- end }}
+
+-- Workspace initialization enables titlebars; override it afterwards.
+if hl.plugin.hyprbars then
+  hl.config({ plugin = { hyprbars = { enabled = false } } })
+end
