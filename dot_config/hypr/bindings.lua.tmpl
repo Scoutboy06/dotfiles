@@ -25,9 +25,12 @@ o.bind("SUPER + D", "Vesktop workspace", hl.dsp.workspace.toggle_special("veskto
 o.bind("SUPER + M", "Music workspace", hl.dsp.workspace.toggle_special("music"))
 o.bind("SUPER + odiaeresis", "Terminal workspace", hl.dsp.workspace.toggle_special("terminal"))
 
--- Vesktop and Spotify always open on their dedicated special workspaces.
+-- Default music player for SUPER + SHIFT + M.
+o.rebind("SUPER + SHIFT + M", "Music", "omarchy-launch-or-focus sonora")
+
+-- Route both music players to the same special workspace.
 o.window("^[Vv]esktop$", { workspace = "special:vesktop" })
-o.window("^[Ss]potify$", { workspace = "special:music" })
+o.window("^([Ss]onora|[Ss]potify)$", { workspace = "special:music" })
 
 -- Override Omarchy's stock Steam floating rule in Big Picture mode.
 o.window({ class = "^steam$", title = "^Steam Big Picture Mode$" }, {

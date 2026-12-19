@@ -32,6 +32,9 @@ packages:
 - name: r-quick-share-bin
   device: all
   environment: desktop
+- name: sonora-bin
+  device: all
+  environment: desktop
 - name: spicetify-cli
   device: all
   environment: desktop
