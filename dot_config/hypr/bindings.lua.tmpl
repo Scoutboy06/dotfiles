@@ -21,15 +21,15 @@ o.bind("SUPER + SHIFT + S", "Toggle series mode", "hypr-workspace-mode toggle")
 {{- end }}
 
 -- Special workspace toggles.
-o.bind("SUPER + D", "Vesktop workspace", hl.dsp.workspace.toggle_special("vesktop"))
+o.bind("SUPER + D", "Discord workspace", hl.dsp.workspace.toggle_special("discord"))
 o.bind("SUPER + M", "Music workspace", hl.dsp.workspace.toggle_special("music"))
 o.bind("SUPER + odiaeresis", "Terminal workspace", hl.dsp.workspace.toggle_special("terminal"))
 
 -- Default music player for SUPER + SHIFT + M.
 o.rebind("SUPER + SHIFT + M", "Music", "omarchy-launch-or-focus sonora")
 
--- Route both music players to the same special workspace.
-o.window("^[Vv]esktop$", { workspace = "special:vesktop" })
+-- Route Discord clients to the same special workspace.
+o.window("^(cz\\.viceverse\\.serein|[Vv]esktop|[Rr]ustcord)$", { workspace = "special:discord" })
 o.window("^([Ss]onora|[Ss]potify)$", { workspace = "special:music" })
 
 -- Override Omarchy's stock Steam floating rule in Big Picture mode.
@@ -61,7 +61,7 @@ o.bind("SUPER + ALT + BACKSPACE", "Speech stop", "speak stop")
 -- Dictation keys from before Alt + Space and Right Alt became the defaults.
 -- Remove these lines to give the keys back to applications.
 if o.dictation_installed and o.dictation_installed() then
-  o.bind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
+  o.rebind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
   o.bind("F10", "Toggle dictation (hands-free)", "omarchy dictation toggle")
   o.bind_hold("F9", "Start dictation (push-to-talk)", "omarchy-dictation start", "Stop dictation (push-to-talk)", "omarchy-dictation stop")
 end

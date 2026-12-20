@@ -6,9 +6,13 @@ if [[ -z "$client" ]]; then
   exit 1
 fi
 
-# Focusing an existing Vesktop window also reveals its special workspace.
-if [[ "$client" == vesktop.desktop ]]; then
-  exec omarchy-launch-or-focus '^vesktop$' -- uwsm-app -- "$client"
+# Focusing an existing window also reveals its special workspace.
+# Match the window class advertised by the client's desktop entry.
+wm_class=$(grep -h -m1 '^StartupWMClass=' \
+  "/usr/share/applications/$client" \
+  "$HOME/.local/share/applications/$client" 2>/dev/null | head -n1 | cut -d= -f2-)
+if [[ -n "$wm_class" ]]; then
+  exec omarchy-launch-or-focus "^${wm_class}$" -- uwsm-app -- "$client"
 fi
 
 exec uwsm-app -- "$client"
