@@ -1,0 +1,11 @@
+#!/usr/bin/env python3
+import json
+import sys
+
+{{ template "modifiers/jsonc.py" . }}
+
+# Claude Code and other tools write hooks, model, theme, etc. to this file.
+# Only manage the keys below and leave everything else untouched.
+desired_settings = {"attribution": {"commit": "", "pr": ""}}
+current = sys.stdin.read()
+sys.stdout.write(merge_jsonc(current, desired_settings))
